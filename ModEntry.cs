@@ -46,7 +46,6 @@ public sealed class ModEntry(ModInfo info) : ModBase(info),
         Hook_Weapon.canStartChargeEarly += HookWeaponCanStartChargeEarly;
         Hook_Weapon.canComboNextSkillEarly += HookWeaponCanComboNextSkillEarly;
         Hook_Weapon.canCancel += HookWeaponCanCancel;
-        Hook_Weapon.tryToCancel += HookWeaponTryToCancel;
         Hook_Weapon.setCycleLossCD += HookWeaponSetCycleLossCd;
         Hook_Weapon.hasCycleLossCD += HookWeaponHasCycleLossCd;
 
@@ -163,19 +162,6 @@ public sealed class ModEntry(ModInfo info) : ModBase(info),
         }
 
         return orig(self);
-    }
-
-    private static bool HookWeaponTryToCancel(Hook_Weapon.orig_tryToCancel orig, Weapon self, bool forced)
-    {
-        if (_enabled && IsShieldWeapon(self))
-        {
-            UnlockShieldWeapon(self, $"weapon.tryToCancel.before forced={forced}");
-            var result = orig(self, true);
-            UnlockShieldWeapon(self, $"weapon.tryToCancel.after result={result}");
-            return true;
-        }
-
-        return orig(self, forced);
     }
 
     private static void HookWeaponSetCycleLossCd(Hook_Weapon.orig_setCycleLossCD orig, Weapon self)
