@@ -1,0 +1,31 @@
+让盾牌弹反更像真正的“抖刀”：成功弹反后不再等待原版间隔，可以快速衔接下一次防御反击。
+
+功能：
+- 移除盾牌连续弹反之间的等待限制。
+- 允许盾牌更快地重新进入可弹反状态。
+- 只影响盾牌类武器。
+- 支持 MOD 设置界面启用或关闭。
+- 支持 config.json 热加载。
+- 支持中文和英文显示。
+
+说明：
+- 本 MOD 不直接提高伤害。
+- 本 MOD 不修改敌人、地图或掉落。
+- 需要 Dead Cells Core Modding / DCCM 环境。
+
+------------------------------------------------------------
+
+Makes shield parrying feel more responsive: after a successful parry, shields can chain into the next parry without the original waiting gap.
+
+Features:
+- Removes the waiting restriction between chained shield parries.
+- Lets shields return to a parry-ready state much faster.
+- Only affects shield weapons.
+- Can be enabled or disabled in the mod settings menu.
+- Supports config.json hot reload.
+- Chinese and English UI text supported.
+
+Notes:
+- This mod does not directly increase damage.
+- This mod does not change enemies, maps, or loot.
+- Requires Dead Cells Core Modding / DCCM.
