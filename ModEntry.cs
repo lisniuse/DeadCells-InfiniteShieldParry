@@ -85,7 +85,6 @@ public sealed class ModEntry(ModInfo info) : ModBase(info),
 
     void IOnHeroInit.OnHeroInit()
     {
-        DebugLog("Hero initialized.");
     }
 
     void IOnHeroUpdate.OnHeroUpdate(double dt)
@@ -99,7 +98,6 @@ public sealed class ModEntry(ModInfo info) : ModBase(info),
 
     void IOnHeroDispose.OnHeroDispose()
     {
-        DebugLog("Hero disposed.");
     }
 
     private static void HookWeaponExecuteImpl(Hook_Weapon.orig__executeImpl orig, Weapon self, double chargedRatio)
@@ -259,7 +257,6 @@ public sealed class ModEntry(ModInfo info) : ModBase(info),
             DebugLog($"Shield cdList clear failed: {ex.GetType().Name}: {ex.Message}");
         }
 
-        DebugLog($"Shield state unlocked: reason={reason}, item={SafeToString(shield.item)}");
     }
 
     private static void ReloadConfigIfChanged(bool force)
